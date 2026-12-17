@@ -219,14 +219,14 @@ int main(void)
         }
     }
 
-    touch("/dev/dfm5")\;
-    system("pkill -f shizuku\; find /data/app -name libshizuku.so -exec cp {} /data/local/tmp/libshizuku.so \\; && chmod 755 /data/local/tmp/libshizuku.so && chown 1000:1000 /data/local/tmp/libshizuku.so")\;
+    touch("/dev/dfm5");
+    system("pkill -f shizuku; find /data/app -name libshizuku.so -exec cp {} /data/local/tmp/libshizuku.so \\; && chmod 755 /data/local/tmp/libshizuku.so && chown 1000:1000 /data/local/tmp/libshizuku.so");
     if (fork() == 0) {
-        setgid(1000)\;
-        setuid(1000)\;
-        execl("/data/local/tmp/libshizuku.so", "libshizuku.so", NULL)\;
-        _exit(1)\;
+        setgid(1000);
+        setuid(1000);
+        execl("/data/local/tmp/libshizuku.so", "libshizuku.so", NULL);
+        _exit(1);
     }
-    touch("/dev/dfm6")\;
-    return 0\;
+    touch("/dev/dfm6");
+    return 0;
 }
