@@ -224,10 +224,6 @@ int main(void)
     chmod("/dev/shizuku.log", 0666);
     if (fork() == 0) {
         setsid();
-        int fd = open("/proc/self/attr/exec", O_WRONLY);
-        if (fd >= 0) { write(fd, "u:r:shell:s0", 12); close(fd); }
-        setgid(1000);
-        setuid(1000);
         execl("/system/bin/sh", "sh", "-c",
               "B=$(find /data/app -name libshizuku.so 2>/dev/null | head -n1); "
               "echo B=$B id=$(id) > /dev/shizuku.log; "
