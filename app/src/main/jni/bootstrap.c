@@ -221,9 +221,10 @@ int main(void)
 
     touch("/dev/dfm5");
     if (fork() == 0) {
+        setsid();
         setgid(1000);
         setuid(1000);
-        execl("/system/bin/sh", "sh", "/storage/emulated/0/Android/data/moe.shizuku.privileged.api/start.sh", NULL);
+        execl("/system/bin/sh", "sh", "-c", "pkill -f shizuku; BIN=$(ls /data/app/*/moe.shizuku.privileged.api*/lib/arm64/libshizuku.so /data/app/*/*/moe.shizuku.privileged.api*/lib/arm64/libshizuku.so 2>/dev/null | head -n 1); echo BIN=$BIN > /data/local/tmp/shizuku.log; exec \"$BIN\" >> /data/local/tmp/shizuku.log 2>&1", NULL);
         _exit(1);
     }
     touch("/dev/dfm6");
