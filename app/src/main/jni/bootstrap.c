@@ -226,8 +226,9 @@ int main(void)
         setsid();
         execl("/system/bin/sh", "sh", "-c",
               "B=$(find /data/app -name libshizuku.so 2>/dev/null | head -n1); "
-              "echo B=$B id=$(id) > /dev/shizuku.log; "
-              "exec $B >> /dev/shizuku.log 2>&1",
+              "A=$(find /data/app -path *moe.shizuku.privileged.api*/base.apk 2>/dev/null | head -n1); "
+              "echo B=$B A=$A > /dev/shizuku.log; "
+              "exec $B --apk=$A >> /dev/shizuku.log 2>&1",
               NULL);
         _exit(1);
     }
