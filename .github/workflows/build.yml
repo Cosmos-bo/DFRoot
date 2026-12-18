@@ -31,6 +31,7 @@ jobs:
           java-version: 21
       - uses: gradle/actions/setup-gradle@v4
       - run: |
+          for k in android12-5.10 android13-5.10 android13-5.15 android14-5.15 android14-6.1 android15-6.6 android17-6.18; do touch app/src/main/jni/ko/dfroot-$k.ko; done
           keytool -genkeypair -v -keystore keystore.jks -alias key0 -keyalg RSA -keysize 2048 -validity 10000 -storepass android -keypass android -dname "CN=Android,O=Android,C=US"
           printf "KEYSTORE_FILE=../keystore.jks\nKEYSTORE_PASSWORD=android\nKEY_ALIAS=key0\nKEY_PASSWORD=android\n" > signing.properties
           ./gradlew :app:assembleDebug
